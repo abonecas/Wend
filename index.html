@@ -38,14 +38,14 @@
       overflow: hidden;
       width: 100%;
       max-width: 392px;
-      aspect-ratio: 7 / 8;
+      aspect-ratio: 7 / 9;
     }
 
     /* Layer 1: Background cells, obstacle blocks, and region borders */
     .grid-cells {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      grid-template-rows: repeat(8, minmax(0, 1fr));
+      grid-template-rows: repeat(9, minmax(0, 1fr));
       width: 100%;
       height: 100%;
       position: relative;
@@ -67,7 +67,7 @@
       border-right: none;
     }
 
-    .cell:nth-child(n + 50) {
+    .cell:nth-child(n + 57) {
       border-bottom: none;
     }
 
@@ -98,7 +98,7 @@
       inset: 0;
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      grid-template-rows: repeat(8, minmax(0, 1fr));
+      grid-template-rows: repeat(9, minmax(0, 1fr));
       width: 100%;
       height: 100%;
       z-index: 10;
@@ -175,11 +175,11 @@
         <span class="inline-block w-3 h-3 rounded-full bg-emerald-600"></span>
         <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-zinc-900">Trilha de Palavras</h1>
       </div>
-      <p class="text-xs text-zinc-500 font-medium">Conecte todas as letras para formar as 7 palavras</p>
+      <p class="text-xs text-zinc-500 font-medium">Conecte todas as letras para formar as 8 palavras</p>
     </div>
     <div class="flex items-center gap-1.5 bg-white border border-zinc-200 px-3 py-1.5 rounded-full shadow-sm shrink-0">
       <span class="text-xs font-bold text-zinc-500">Encontradas:</span>
-      <span id="progress-counter" class="text-sm font-black text-emerald-600">0 / 7</span>
+      <span id="progress-counter" class="text-sm font-black text-emerald-600">0 / 8</span>
     </div>
   </header>
 
@@ -197,15 +197,15 @@
     </div>
   </div>
 
-  <!-- Main 8x7 Game Grid -->
+  <!-- Main 9x7 Game Grid -->
   <main class="w-full max-w-[392px] flex flex-col items-center">
     <div id="board-wrapper" class="board-wrapper">
       <div id="grid-cells" class="grid-cells"></div>
-      <svg id="path-svg" class="path-svg" viewBox="0 0 700 800" preserveAspectRatio="none"></svg>
+      <svg id="path-svg" class="path-svg" viewBox="0 0 700 900" preserveAspectRatio="none"></svg>
       <div id="letters-overlay" class="letters-overlay"></div>
     </div>
 
-    <!-- Staircase Word Bank Slots (Sorted by word length: 5, 5, 6, 6, 7, 9, 12) -->
+    <!-- Staircase Word Bank Slots (Sorted by word length: 5, 5, 6, 6, 7, 8, 9, 12) -->
     <section class="w-full mt-3.5 bg-white border border-zinc-200/90 rounded-xl p-3 shadow-sm">
       <div id="word-slots-container" class="flex flex-col gap-1.5"></div>
     </section>
@@ -238,7 +238,7 @@
       <h2 class="text-2xl font-black text-zinc-900 mb-1">Parabéns!</h2>
       <p class="text-sm font-bold text-emerald-700 mb-1">Jogo concluído com sucesso!</p>
       <p class="text-xs text-zinc-600 font-medium mb-4">
-        Todas as <span class="font-bold text-zinc-900">7 palavras</span> foram encontradas e bloqueadas no tabuleiro:
+        Todas as <span class="font-bold text-zinc-900">8 palavras</span> foram encontradas e bloqueadas no tabuleiro:
       </p>
       <div id="victory-words-list" class="flex flex-wrap justify-center gap-1.5 mb-5"></div>
       <div class="flex flex-col gap-2">
@@ -256,11 +256,11 @@
 
   <script>
     /**
-     * Exact 8x7 Grid Configuration:
+     * Exact 9x7 Grid Configuration:
      * '#' represents blocked grey obstacle cells at:
-     * (0,0), (0,6), (3,3), (6,0), (7,0), (7,6)
+     * (0,0), (0,6), (3,3), (8,0), (8,6)
      */
-    const ROWS = 8;
+    const ROWS = 9;
     const COLS = 7;
 
     const BOARD_LAYOUT = [
@@ -268,14 +268,15 @@
       ["R", "E", "S", "T", "I", "L", "O"],
       ["O", "B", "L", "G", "I", "N", "A"],
       ["S", "C", "O", "#", "O", "I", "S"],
-      ["A", "O", "R", "C", "D", "U", "M"],
-      ["S", "S", "I", "A", "I", "L", "P"],
-      ["#", "V", "I", "T", "N", "G", "S"],
+      ["A", "O", "C", "M", "I", "S", "T"],
+      ["S", "S", "R", "O", "I", "R", "E"],
+      ["T", "A", "I", "D", "U", "M", "P"],
+      ["I", "V", "S", "G", "N", "I", "L"],
       ["#", "I", "D", "A", "D", "E", "#"]
     ];
 
     /**
-     * All 7 Portuguese target words sorted by length (5, 5, 6, 6, 7, 9, 12)
+     * All 8 Portuguese target words sorted by length (5, 5, 6, 6, 7, 8, 9, 12)
      */
     const PUZZLE_WORDS = [
       {
@@ -299,17 +300,21 @@
         path: [[2,3], [2,4], [2,5], [2,6], [3,6], [3,5], [3,4]]
       },
       {
+        word: "MISTERIO",
+        path: [[4,3], [4,4], [4,5], [4,6], [5,6], [5,5], [5,4], [5,3]]
+      },
+      {
         word: "DUMPLINGS",
-        path: [[4,4], [4,5], [4,6], [5,6], [5,5], [5,4], [6,4], [6,5], [6,6]]
+        path: [[6,3], [6,4], [6,5], [6,6], [7,6], [7,5], [7,4], [7,3], [7,2]]
       },
       {
         word: "CRIATIVIDADE",
-        path: [[4,3], [4,2], [5,2], [5,3], [6,3], [6,2], [6,1], [7,1], [7,2], [7,3], [7,4], [7,5]]
+        path: [[4,2], [5,2], [6,2], [6,1], [6,0], [7,0], [7,1], [8,1], [8,2], [8,3], [8,4], [8,5]]
       }
     ];
 
     /**
-     * Pool of 7 distinct vibrant colors with matching light region tints & dark borders.
+     * Pool of 8 distinct vibrant colors with matching light region tints & dark borders.
      * Once a word is solved and locked, its color is permanently removed from the active pool.
      */
     const COLOR_PALETTE = [
@@ -319,7 +324,8 @@
       { id: "emerald", main: "#10b981", tint: "#d1fae5", border: "#065f46" },
       { id: "indigo",  main: "#6366f1", tint: "#e0e7ff", border: "#3730a3" },
       { id: "amber",   main: "#f59e0b", tint: "#fef3c7", border: "#92400e" },
-      { id: "lime",    main: "#84cc16", tint: "#ecfccb", border: "#3f6212" }
+      { id: "lime",    main: "#84cc16", tint: "#ecfccb", border: "#3f6212" },
+      { id: "purple",  main: "#a855f7", tint: "#f3e8ff", border: "#6b21a8" }
     ];
 
     // Game State
@@ -602,7 +608,7 @@
      */
     function updateLivePreview() {
       if (solvedWords.size === PUZZLE_WORDS.length) {
-        livePreviewEl.textContent = "✓ JOGO CONCLUÍDO COM SUCESSO! (7 / 7)";
+        livePreviewEl.textContent = "✓ JOGO CONCLUÍDO COM SUCESSO! (8 / 8)";
         livePreviewEl.className = "text-xs font-extrabold text-emerald-700 tracking-wide uppercase h-6 flex items-center";
         return;
       }
